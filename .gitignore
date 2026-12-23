@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+_t.html
+builds/
+examples/*/out/
+tools/html2pdf
+tools/pdf2png
+tools/pdfinfo
+tools/pdfscan
+tools/qr
+tools/qrread
+*.pdf
+!examples/barad-dur/Barad-dur-Construction-Plan.pdf
+examples/*/plan.html
+examples/*/tower_test.html

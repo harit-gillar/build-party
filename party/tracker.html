@@ -24,57 +24,113 @@ header{display:flex;flex-wrap:wrap;align-items:center;gap:10px}header h1{font-si
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.lane p{margin:10px 0 0;font-size:14px;line-height:1.35;color:var(--mute)}.lane p.now{color:var(--red);font-weight:600}
 .bag{width:56px;height:56px;padding:0;font:600 20px/1.1 "Avenir Next",Avenir,system-ui,sans-serif}.bag small{display:block;font-size:11px;font-weight:500;color:var(--mute);overflow:hidden;text-overflow:ellipsis}.bag.next{border:2px solid var(--ink)}.bag.done{background:var(--ink);border-color:var(--ink);color:var(--on)}.bag.done small{color:inherit;opacity:.75}
 #who{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-top:auto}#who div{background:var(--field);border-radius:6px;padding:10px;text-align:center}#who b{display:block}#who span{color:var(--mute);font-size:13px}
+#who{position:sticky;bottom:0;background:var(--bg);padding:8px 0;z-index:2}.bag{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.ghost{position:fixed;z-index:8;margin:0;pointer-events:none;background:var(--bg);border:2px solid var(--ink)}.lifted{opacity:.25}.moving,.moving *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}.lane.onto{outline:2px dashed var(--line);outline-offset:8px;border-radius:2px}#who .onto{outline:2px solid var(--ink)}.bag.gap{border-left:5px solid var(--red)}
+#crewl div{display:flex;gap:8px;margin-bottom:8px}#crew input{flex:1;font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 12px}#crewl button{width:44px;padding:0;font-size:20px}#crew h2{margin-bottom:14px}#crewf{display:flex;gap:8px;margin-bottom:8px}#even,#crewx{width:100%;margin-top:8px}button:disabled{opacity:.35;cursor:default}
+#note{position:fixed;z-index:7;left:50%;top:14px;transform:translateX(-50%);display:flex;align-items:center;gap:6px 14px;max-width:calc(100% - 32px);padding:10px 12px 10px 18px;border:1px solid var(--ink);border-radius:10px;background:var(--bg);line-height:1.3}#note b{color:var(--red);font-weight:600}#note b:empty{display:none}#note button{flex:none;min-height:36px;margin-left:auto}#crew #note{position:static;transform:none;max-width:none;margin-top:12px;flex-wrap:wrap}
 #fan{margin:0;font-size:12px;color:var(--mute)}
 dialog{border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:24px;width:min(420px,calc(100% - 32px))}dialog::backdrop{background:rgba(0,0,0,.5)}dialog h2{font-size:28px}dialog p{color:var(--mute);margin:6px 0 14px}#askp{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin-bottom:8px}#askp .own{background:var(--ink);border-color:var(--ink);color:var(--on)}#askx{width:100%}
-@media(max-width:820px){#app{display:block;height:auto}#stage{height:56vh}#panel{overflow:visible}#stats>div+div{border-left:0}}
+@media(max-width:820px){#app{display:block;height:auto}#stage{height:56vh}#panel{overflow:visible}#stats>div+div{border-left:0}#note{left:12px;right:12px;transform:none;max-width:none;flex-wrap:wrap}}
 </style>
 </head>
 <body>
 <div id="app">
   <section id="stage" aria-label="3D model of the build. Drag to turn it, scroll to zoom."><div id="pct"><div class="big" id="p">0%</div><p id="msg"></p></div><p id="no3d" hidden>The 3D model needs the internet the first time. Ticks and the timer still work.</p></section>
   <main id="panel">
-    <header><h1></h1><button id="play" hidden>Timelapse</button><button id="mute">Mute</button><button id="theme">Dark</button><button id="again">Start again</button></header>
+    <header><h1></h1><button id="play" hidden>Timelapse</button><button id="crewb">Builders</button><button id="mute">Mute</button><button id="theme">Dark</button><button id="again">Start again</button></header>
     <div id="stats"><div><div class="big" id="time">0:00:00</div><span id="timel">Not started</span></div><div><button id="pause">Start</button></div><div><div class="big" id="bricks"></div><span id="bricksl"></span></div><div><div class="big" id="rate"></div><span>bricks per hour</span></div><div><div class="big" id="eta"></div><span>building time left</span></div></div>
     <div id="lanes"></div>
     <div id="who"></div>
-    <p id="fan">Tap a bag when it is done. Tap it again to undo. Fan made. LEGO® is a trademark of the LEGO Group, which does not sponsor, authorise or endorse this.</p>
+    <p id="fan">Tap a bag when it is done. Tap it again to undo. Drag it to give it to someone else. Fan made. LEGO® is a trademark of the LEGO Group, which does not sponsor, authorise or endorse this.</p>
   </main>
 </div>
 <dialog id="ask" aria-labelledby="askt"><h2 id="askt"></h2><p>Who built it?</p><div id="askp"></div><button id="askx">Cancel</button></dialog>
+<dialog id="crew" aria-labelledby="crewt"><h2 id="crewt">Builders</h2><div id="crewl"></div><form id="crewf"><input id="crewn" maxlength="20" placeholder="New builder" aria-label="New builder" autocomplete="off"><button>Add</button></form><button id="even">Share out the bags left</button><button id="crewx">Done</button></dialog>
+<div id="note" role="status" hidden><span></span><b></b><button>Undo</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
 const D=/*DATA*/null/*END*/;
 const $=i=>document.getElementById(i),fmt=n=>Math.round(n).toLocaleString('en-GB'),IDS=Object.keys(D.bags).map(Number),size=b=>D.bags[b][2],TOTAL=IDS.reduce((s,b)=>s+size(b),0),root=document.documentElement;
-const KEY='build-party-'+D.slug,own={};D.lanes.forEach(l=>l.rows.forEach(r=>r.bag&&(own[r.bag]=l.who)));
+const KEY='build-party-'+D.slug;
 const load=k=>{try{return JSON.parse(localStorage.getItem(KEY+k))}catch(e){return null}},save=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}};
 const fresh=()=>({bags:{},clock:{start:null,breakMs:0,pausedAt:null}});let S=load('')||fresh(),view=null,muted=load('-mute')||false,asking=0,tower=null;
+/* ---------- who builds what: as split.py shared it out, until someone drags a bag or changes the builders ---------- */
+const PEOPLE=[],GONE=new Set(),NM={},LANES=[],own={},NOTE={},FIRST={},up={};D.lanes.forEach(l=>{FIRST[l.who]=l.rows.filter(r=>r.bag).map(r=>r.bag);l.rows.forEach(r=>{if(r.after)NOTE[r.after]=r})});
+const OF=JSON.stringify([D.crew,FIRST]),nm=p=>NM[p]||p,here=()=>PEOPLE.filter(p=>!GONE.has(p)),and=a=>a.join(' and '),before=b=>up[b]=up[b]||new Set(D.need[b].flatMap(d=>[d,...before(d)]));
+// a saved line up is dropped if the bags have been split again since
+const good=p=>{if(!p||p.of!==OF||!Array.isArray(p.people)||!p.order)return null;return Object.values(p.order).flat().sort((a,b)=>a-b).join()===IDS.join()?p:null};S.plan=good(S.plan);
+const rowsFor=(who,bags)=>bags.flatMap(b=>{const out=D.need[b].filter(d=>own[d]!==who),w=out.filter(d=>!out.some(x=>x!==d&&before(x).has(d))).sort((a,c)=>a-c),by={},n=NOTE[b];w.forEach(d=>(by[own[d]]=by[own[d]]||[]).push(d));
+  return[...(w.length?[{wait:w,text:w.length>3?'Wait for everyone':'Wait for '+and(Object.keys(by).map(p=>`${nm(p)}’s bag${by[p].length>1?'s':''} ${and(by[p])}`))}]:[]),{bag:b},...(n?[{text:n.text,after:b,then:n.then}]:[])]});
 IDS.length&&Object.keys(S.bags).forEach(b=>D.bags[b]||delete S.bags[b]);
 const B=()=>view||S.bags,elapsed=()=>S.clock.start?Math.max(0,(S.clock.pausedAt||Date.now())-S.clock.start-S.clock.breakMs):0,hms=m=>{const s=Math.floor(m/1e3);return`${Math.floor(s/3600)}:${String(Math.floor(s/60)%60).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`};
 const running=()=>S.clock.start&&!S.clock.pausedAt,done=b=>!!S.bags[b],all=()=>IDS.every(done);
 
 /* ---------- the bags ---------- */
 document.querySelector('h1').textContent=D.name;
-D.lanes.forEach(l=>{const e=document.createElement('section');e.className='lane';e.innerHTML='<h2><b></b><span></span></h2>';e.querySelector('b').textContent=l.who;let row=null;
-  l.rows.forEach(r=>{if(r.bag){if(!row){row=document.createElement('div');row.className='row';e.append(row)}const b=document.createElement('button');b.className='bag';b.id='bag'+r.bag;b.innerHTML=r.bag+'<small></small>';b.onclick=()=>tap(r.bag);row.append(b)}
-    else{row=null;const p=document.createElement('p');p.textContent=r.text;r.el=p;e.append(p)}});l.el=e;$('lanes').append(e)});
-$('who').innerHTML=D.crew.map(()=>'<div><b></b><span></span></div>').join('');D.crew.forEach((n,i)=>$('who').children[i].firstChild.textContent=n);
+let seated,d=null,dropped=0;const unaim=()=>document.querySelectorAll('.onto,.gap').forEach(e=>e.classList.remove('onto','gap'));
+function drop(){if(!d)return;clearTimeout(d.hold);d.t.classList.remove('lifted');if(d.on){dropped=Date.now();d.ghost.remove();document.body.classList.remove('moving');unaim()}d=null}
+function seat(){const P=S.plan,k=JSON.stringify(P||0);if(k===seated)return;seated=k;drop();
+  const folk=P?P.people:D.crew.map(n=>({id:n,name:n})),o=P?P.order:FIRST;PEOPLE.splice(0,PEOPLE.length,...folk.map(q=>q.id));GONE.clear();folk.forEach(q=>{NM[q.id]=q.name;if(q.gone)GONE.add(q.id)});PEOPLE.forEach(p=>(o[p]||[]).forEach(b=>own[b]=p));
+  LANES.splice(0,LANES.length,...PEOPLE.filter(p=>(o[p]||[]).length).map(p=>({who:p,bags:o[p],rows:rowsFor(p,o[p])})));
+  $('lanes').replaceChildren(...LANES.map(l=>{const e=document.createElement('section');e.className='lane';e.dataset.who=l.who;e.innerHTML='<h2><b></b><span></span></h2>';e.querySelector('b').textContent=nm(l.who);let row=null;
+    l.rows.forEach(r=>{if(r.bag){if(!row){row=document.createElement('div');row.className='row';e.append(row)}const b=document.createElement('button');b.className='bag';b.id='bag'+r.bag;b.dataset.b=r.bag;b.innerHTML=r.bag+'<small></small>';b.onclick=()=>{if(Date.now()-dropped>350)tap(r.bag)};row.append(b)}
+      else{row=null;const p=document.createElement('p');p.textContent=r.text;r.el=p;e.append(p)}});return l.el=e}));
+  $('who').replaceChildren(...PEOPLE.map(p=>{const e=document.createElement('div');e.dataset.who=p;e.innerHTML='<b></b><span></span>';e.firstChild.textContent=nm(p);return e}))}
 function draw(){
-  const v=B(),n=IDS.filter(b=>v[b]).length,got=IDS.filter(b=>v[b]).reduce((s,b)=>s+size(b),0);
+  seat();const v=B(),n=IDS.filter(b=>v[b]).length,got=IDS.filter(b=>v[b]).reduce((s,b)=>s+size(b),0);
   $('p').textContent=Math.floor(got/TOTAL*100)+'%';$('msg').textContent=n===IDS.length?'Finished. Every bag is done.':`${n} of ${IDS.length} bags`;
-  D.lanes.forEach(l=>{const bags=l.rows.filter(r=>r.bag).map(r=>r.bag),next=bags.find(b=>!v[b]&&D.need[b].every(d=>v[d]));l.el.querySelector('h2 span').textContent=`${bags.filter(b=>v[b]).length} of ${bags.length}`;
-    l.rows.forEach(r=>{if(r.bag){const e=$('bag'+r.bag);e.className='bag'+(v[r.bag]?' done':r.bag===next?' next':'');e.lastChild.textContent=v[r.bag]?v[r.bag].by:'p'+D.bags[r.bag][1];e.setAttribute('aria-label',`Bag ${r.bag}, book ${D.bags[r.bag][0]}, page ${D.bags[r.bag][1]}, ${size(r.bag)} bricks${v[r.bag]?', built by '+v[r.bag].by:''}`)}
+  LANES.forEach(l=>{const bags=l.bags,next=bags.find(b=>!v[b]&&D.need[b].every(d=>v[d]));l.el.querySelector('h2 span').textContent=`${bags.filter(b=>v[b]).length} of ${bags.length}`;
+    l.rows.forEach(r=>{if(r.bag){const e=$('bag'+r.bag);e.className='bag'+(v[r.bag]?' done':r.bag===next?' next':'');e.lastChild.textContent=v[r.bag]?nm(v[r.bag].by):'p'+D.bags[r.bag][1];e.setAttribute('aria-label',`Bag ${r.bag}, book ${D.bags[r.bag][0]}, page ${D.bags[r.bag][1]}, ${size(r.bag)} bricks${v[r.bag]?', built by '+nm(v[r.bag].by):''}`)}
       else if(r.wait){const ok=r.wait.every(b=>v[b]);r.el.hidden=ok;r.el.className=''}else r.el.className=v[r.after]&&!(r.then&&v[r.then])&&n<IDS.length?'now':''})});
-  D.crew.forEach((c,i)=>{const k=IDS.filter(b=>v[b]&&v[b].by===c).reduce((s,b)=>s+size(b),0);$('who').children[i].lastChild.textContent=`${fmt(k)} · ${(k/TOTAL*100).toFixed(1)}%`});
+  PEOPLE.forEach((c,i)=>{const k=IDS.filter(b=>v[b]&&v[b].by===c).reduce((s,b)=>s+size(b),0),e=$('who').children[i];e.hidden=GONE.has(c)&&!k;e.lastChild.textContent=`${fmt(k)} · ${(k/TOTAL*100).toFixed(1)}%`});
   $('play').hidden=Object.keys(S.bags).length<2;$('bricks').textContent=fmt(got);$('bricksl').textContent='of '+fmt(TOTAL)+' bricks';tick();tower&&tower.sync()}
 function tick(){const ms=elapsed(),got=IDS.filter(done).reduce((s,b)=>s+size(b),0),r=ms>6e4?got/(ms/36e5):0;$('time').textContent=hms(ms);$('timel').textContent=!S.clock.start?'Not started':all()?'Total build time':S.clock.pausedAt?'On a break':'Time taken';$('pause').textContent=!S.clock.start?'Start':S.clock.pausedAt?'Resume':'Pause';$('pause').parentNode.hidden=all();$('rate').textContent=r?fmt(r):'…';const m=r?(TOTAL-got)/r*60:0;$('eta').textContent=all()?'Done':r&&got?`${Math.floor(m/60)}h ${String(Math.round(m%60)).padStart(2,'0')}m`:'…'}
 setInterval(tick,1000);
 function go(){if(S.clock.pausedAt){S.clock.breakMs+=Date.now()-S.clock.pausedAt;S.clock.pausedAt=null}if(!S.clock.start)S.clock.start=Date.now()}
 $('pause').onclick=()=>{running()?S.clock.pausedAt=Date.now():go();save('',S);draw()};
 function tap(b){if(view)return;wake();if(done(b)){delete S.bags[b];if(S.clock.pausedAt&&S.over){go();S.over=0}save('',S);draw();return}
-  asking=b;$('askt').textContent='Bag '+b;$('askp').replaceChildren(...D.crew.map(c=>{const e=document.createElement('button');e.textContent=c;if(c===own[b])e.className='own';e.onclick=()=>{$('ask').close();go();S.bags[asking]={by:c,at:Date.now()};if(all()){S.clock.pausedAt=Date.now();S.over=1}save('',S);draw()};return e}));$('ask').showModal();$('askp').querySelector('.own')?.focus()}
+  asking=b;$('askt').textContent='Bag '+b;$('note').hidden=true;$('askp').replaceChildren(...here().map(c=>{const e=document.createElement('button');e.textContent=nm(c);if(c===own[b])e.className='own';e.onclick=()=>{$('ask').close();go();S.bags[asking]={by:c,at:Date.now()};if(all()){S.clock.pausedAt=Date.now();S.over=1}save('',S);draw()};return e}));$('ask').showModal();$('askp').querySelector('.own')?.focus()}
 $('askx').onclick=()=>$('ask').close();$('ask').onclick=e=>{if(e.target===$('ask')&&e.offsetX<0)$('ask').close()};
-$('again').onclick=()=>{if(confirm('Clear every bag and the clock?')){S=fresh();save('',S);draw()}};
+$('again').onclick=()=>{if(confirm('Clear every bag and the clock?')){S={...fresh(),plan:S.plan};save('',S);draw()}};
+
+/* ---------- changing the line up: drag a bag to someone else, or add, rename and remove builders ---------- */
+const lineup=()=>Object.fromEntries(LANES.map(l=>[l.who,[...l.bags]])),folk=()=>PEOPLE.map(id=>({id,name:nm(id),gone:GONE.has(id)})),span=ms=>{const m=Math.max(5,Math.round(ms/3e5)*5);return m<60?m+' minutes':`${Math.floor(m/60)}h ${m%60}m`};
+// nobody may end up waiting for a bag further down their own list, or two people for each other: the first bag that can go moves up
+function settle(o){const did=new Set(IDS.filter(done)),out={},left={};for(const p in o){out[p]=o[p].filter(done);left[p]=o[p].filter(b=>!done(b))}
+  const can=b=>D.need[b].every(x=>did.has(x)),take=(p,i)=>{const b=left[p].splice(i,1)[0];out[p].push(b);did.add(b)};
+  for(;;){let go=false;for(const p in left)while(left[p].length&&can(left[p][0])){take(p,0);go=true}if(go)continue;let best=null;for(const p in left){const i=left[p].findIndex(can);if(i>0&&(!best||i<best[1]))best=[p,i]}if(!best)return out;take(...best)}}
+// plays the bags left through at the pace so far, to see who would stand about
+function waits(){const ms=elapsed(),got=IDS.filter(done).reduce((s,b)=>s+size(b),0),r=ms>6e5&&got?got/ms/Math.max(1,LANES.length):180/36e5,end={},out=[],q=LANES.map(l=>({who:l.who,t:0,todo:l.bags.filter(b=>!done(b))}));
+  for(let go=true;go;){go=false;q.forEach(l=>{const b=l.todo[0];if(!b)return;const n=D.need[b].filter(x=>!done(x));if(n.some(x=>!(x in end)))return;const on=n.reduce((m,x)=>end[x]>(end[m]||0)?x:m,0),st=Math.max(l.t,end[on]||0);if(st-l.t>6e4)out.push({who:l.who,b,on,ms:st-l.t,at:l.t});l.t=end[b]=st+size(b)/r;l.todo.shift();go=true})}return out}
+let undo=null,sayT=0;function say(t,warn){const e=$('note');clearTimeout(sayT);($('crew').open?$('crew'):document.body).append(e);e.children[0].textContent=t;e.children[1].textContent=warn||'';e.children[2].hidden=!undo;e.hidden=false;sayT=setTimeout(()=>e.hidden=true,warn?16e3:8e3)}
+function put(order,text,people=folk(),calm){const was=S.plan,old=waits(),next=good({of:OF,people,order:settle(order)});if(!next)return;undo=()=>{S.plan=was;undo=null;save('',S);draw();$('note').hidden=true;crewList()};S.plan=next;save('',S);draw();
+  const w=calm?null:waits().filter(w=>w.ms-((old.find(q=>q.who===w.who&&q.b===w.b)||{}).ms||0)>=3e5).sort((a,b)=>a.at-b.at)[0];say(text,w?`${nm(w.who)} would wait about ${span(w.ms)} for bag ${w.on}.`:'')}
+function move(b,to,next){const from=own[b],o=lineup(),was=o[from].join();if(done(b)||GONE.has(to)||b===next)return;o[from]=o[from].filter(x=>x!==b);const l=o[to]=o[to]||[],i=l.indexOf(next);l.splice(i<0?l.length:i,0,b);if(from===to&&settle(o)[to].join()===was)return;put(o,from===to?`Bag ${b} moved.`:`Bag ${b} is now ${nm(to)}’s.`)}
+// shares out the loose bags so everyone finishes at about the same time, with little waiting and each person on one section where it can
+function share(ids,loose){const left=IDS.filter(b=>!done(b)),sum=left.reduce((s,b)=>s+size(b),0)||1,runs=D.sections.map(q=>q.bags),runOf={},tail={},who={};runs.forEach((r,i)=>r.forEach(b=>runOf[b]=i));
+  const T=b=>tail[b]=tail[b]||size(b)+Math.max(0,...left.filter(c=>D.need[c].includes(b)).map(T));left.forEach(b=>{T(b);who[b]=ids.includes(own[b])?own[b]:ids[0]});const free=loose.filter(b=>left.includes(b));if(!free.length)return null;
+  let e=77;const R=()=>(e=(e*16807)%2147483647)/2147483647,pick=a=>a[Math.floor(R()*a.length)],run=w=>{const at={},on={},end={},o={},load={},todo=new Set(left);ids.forEach(p=>{at[p]=load[p]=0;o[p]=[]});let hops=0;
+    while(todo.size){let best=null;for(const b of todo){let r=0,ok=true;for(const x of D.need[b])if(todo.has(x)){ok=false;break}else r=Math.max(r,end[x]||0);if(!ok)continue;const p=w[b],s=Math.max(at[p],r),v=-tail[b]-(on[p]===runOf[b]?.05*sum:0);if(!best||s<best.s||s===best.s&&v<best.v)best={b,s,v,p}}
+      const{b,p}=best;todo.delete(b);end[b]=at[p]=best.s+size(b);load[p]+=size(b);if(on[p]!==undefined&&on[p]!==runOf[b])hops++;D.need[b].forEach(x=>{if(!done(x)&&w[x]!==p&&runOf[x]===runOf[b])hops++});on[p]=runOf[b];o[p].push(b)}
+    const L=Object.values(load);return{o,c:Math.max(...Object.values(at))+.6*(Math.max(...L)-Math.min(...L))+.015*sum*hops}};
+  let now=run(who),best=now;for(let i=0;i<2200;i++){const w={...who};if(R()<.45)w[pick(free)]=pick(ids);else if(R()<.6){const a=pick(free),b=pick(free);[w[a],w[b]]=[w[b],w[a]]}else{const r=(runs[runOf[pick(free)]]||[]).filter(b=>free.includes(b)),p=pick(ids);r.slice(Math.floor(R()*r.length)).forEach(b=>w[b]=p)}
+    const n=run(w);if(n.c<now.c||R()<Math.exp((now.c-n.c)/(.02*sum*(1-i/2200)+1))){Object.assign(who,w);now=n;if(n.c<best.c)best=n}}
+  const was=lineup(),o=Object.fromEntries(ids.map(p=>[p,[...(was[p]||[]).filter(done),...best.o[p]]]));return o}
+// bags ticked before someone left stay with whoever built them, or go to the first builder's list
+const keepDone=(o,ids)=>{const on=new Set(Object.values(o).flat());IDS.filter(b=>!on.has(b)).reverse().forEach(b=>{const p=S.bags[b]&&ids.includes(S.bags[b].by)?S.bags[b].by:ids[0];o[p]=[b,...(o[p]||[])]});return o};
+function crewList(){if(!$('crew').open)return;const ids=here();$('crewl').replaceChildren(...ids.map(p=>{const d=document.createElement('div'),i=document.createElement('input'),x=document.createElement('button');i.value=nm(p);i.maxLength=20;i.setAttribute('aria-label','Name');
+    i.onchange=()=>{const v=i.value.trim();if(!v||v===nm(p)){i.value=nm(p);return}put(lineup(),`${nm(p)} is now ${v}.`,folk().map(q=>q.id===p?{...q,name:v}:q),true);crewList()};x.textContent='×';x.title='Remove '+nm(p);x.setAttribute('aria-label',x.title);x.disabled=ids.length<2;
+    x.onclick=()=>{const rest=ids.filter(q=>q!==p),was=lineup(),mine=(was[p]||[]).filter(b=>!done(b)),o=mine.length?share(rest,mine):Object.fromEntries(rest.map(q=>[q,was[q]||[]]));put(keepDone(o,rest),mine.length?`${nm(p)} is out. Their ${mine.length===1?'bag has':mine.length+' bags have'} been shared out.`:`${nm(p)} is out.`,folk().map(q=>q.id===p?{...q,gone:true}:q),true);crewList()};d.append(i,x);return d}));$('even').hidden=IDS.filter(b=>!done(b)).length<2||ids.length<2}
+$('crewb').onclick=()=>{if(view)return;$('note').hidden=true;$('crew').showModal();crewList();$('crewn').focus()};$('crewx').onclick=()=>$('crew').close();$('crew').addEventListener('close',()=>document.body.append($('note')));$('note').children[2].onclick=()=>undo&&undo();
+$('crewf').onsubmit=e=>{e.preventDefault();const v=$('crewn').value.trim();if(!v)return;const f=folk(),old=f.find(q=>q.name.toLowerCase()===v.toLowerCase());if(old&&!old.gone)return say(`${old.name} is already building.`);let n=1;while(f.some(q=>q.id==='new'+n))n++;if(old)old.gone=false;else f.push({id:'new'+n,name:v});$('crewn').value='';put(lineup(),`${v} is in. Drag them some bags, or share them all out.`,f,true);crewList()};
+$('even').onclick=()=>{const ids=here(),o=share(ids,IDS.filter(b=>!done(b)));if(o)put(keepDone(o,ids),'The bags left are shared out evenly.',folk(),true)};
+{const lift=()=>{const r=d.t.getBoundingClientRect(),g=d.t.cloneNode(true);g.removeAttribute('id');g.className='bag ghost';g.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;document.body.append(g);d.ghost=g;d.on=true;document.body.classList.add('moving');d.t.classList.add('lifted')};
+const aim=(x,y)=>{unaim();const a=document.elementFromPoint(x,y),sec=a&&a.closest('[data-who]');d.to=null;d.next=0;if(!sec||GONE.has(sec.dataset.who))return;d.to=sec.dataset.who;sec.classList.add('onto');const n=[...sec.querySelectorAll('[data-b]')].filter(e=>e!==d.t&&!done(+e.dataset.b)).find(e=>{const r=e.getBoundingClientRect();return y<r.top||y<=r.bottom&&x<r.left+r.width/2});if(n){d.next=+n.dataset.b;n.classList.add('gap')}};
+// press and pull with a mouse, press and hold with a finger, or Shift with the arrow keys
+$('lanes').addEventListener('pointerdown',e=>{const t=e.target.closest('[data-b]'),b=t&&+t.dataset.b;if(!b||e.button||view||done(b)||d)return;d={b,t,x:e.clientX,y:e.clientY,id:e.pointerId,finger:e.pointerType==='touch'};if(d.finger)d.hold=setTimeout(()=>{if(d)lift()},330)});
+addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;const x=e.clientX-d.x,y=e.clientY-d.y;if(!d.on){if(Math.hypot(x,y)<7)return;if(d.finger)return drop();lift()}d.ghost.style.transform=`translate(${x}px,${y}px) scale(1.08)`;aim(e.clientX,e.clientY)});
+addEventListener('pointerup',e=>{if(!d||e.pointerId!==d.id)return;const q=d;drop();if(q.on&&q.to)move(q.b,q.to,q.next)});['pointercancel','blur'].forEach(n=>addEventListener(n,()=>drop()));addEventListener('touchmove',e=>{if(d&&d.on)e.preventDefault()},{passive:false});addEventListener('contextmenu',e=>{if(d&&d.finger)e.preventDefault()});
+addEventListener('keydown',e=>{if(d&&d.on&&e.key==='Escape')return drop();const t=e.target.closest&&e.target.closest('[data-b]');if(!t||!e.shiftKey||!/^Arrow(Left|Right)$/.test(e.key)||view||done(+t.dataset.b))return;e.preventDefault();const b=+t.dataset.b,p=here(),i=p.indexOf(own[b]);move(b,p[(i+(e.key==='ArrowLeft'?p.length-1:1))%p.length]);$('bag'+b).focus()})}
 const dark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches,themed=()=>{$('theme').textContent=dark()?'Light':'Dark';tower&&tower.theme()};
 if(load('-theme'))root.dataset.theme=load('-theme');$('theme').onclick=()=>{root.dataset.theme=dark()?'light':'dark';save('-theme',root.dataset.theme);themed()};matchMedia('(prefers-color-scheme:dark)').addEventListener('change',themed);
 let film=0;$('play').onclick=async()=>{const me=++film;if(view){view=null;draw();$('play').textContent='Timelapse';return}const o=Object.keys(S.bags).sort((a,b)=>S.bags[a].at-S.bags[b].at);view={};$('play').textContent='Stop';draw();for(const b of o){await new Promise(r=>setTimeout(r,Math.max(160,Math.min(600,16e3/o.length))));if(me!==film)return;view={...view,[b]:S.bags[b]};draw()}await new Promise(r=>setTimeout(r,1500));if(me===film){view=null;$('play').textContent='Timelapse';draw()}};

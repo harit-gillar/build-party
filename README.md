@@ -16,6 +16,8 @@ LEGO's 10333 is 5,471 pieces, 40 bags and three booklets, all written for one ve
 
 - **Tap a bag** when you open it and again when it is done. The packet tears open and its bricks fly onto the model.
 - **It knows the joins.** If your next bag has to wait for someone else's section, it says so.
+- **Swap bags.** Someone flagging? Drag their bags to someone else. Builders can join, leave or change their name half way through, and it shares out what is left.
+- **It has staff.** Orcs potter about next to every open bag, reading the instructions and drinking tea. A crane does the heavy lifting, and Mount Doom has opinions.
 - **It keeps score.** Bricks per hour, time left, who built what, and awards nobody asked for, including Slowest Orc.
 - **Light the Eye.** Finish the last bag and see what happens.
 
@@ -57,6 +59,10 @@ Then open `builds/barad-dur/index.html` for the tracker and print `builds/barad-
 - `examples/barad-dur/` is the deluxe one.
 
 The tracker saves to the browser it is open in, so put it on one screen that everyone can see.
+
+## Later
+
+- The same build live on several screens at once, so a tick on one laptop shows on the others. For now, keep to one screen.
 
 ## Small print
 

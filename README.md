@@ -18,8 +18,8 @@ LEGO's 10333 is 5,471 pieces, 40 bags and three booklets, all written for one ve
 - **It knows the joins.** If your next bag has to wait for someone else's section, it says so.
 - **Swap bags.** Someone flagging? Drag their bags to someone else. Builders can join, leave or change their name half way through, and it shares out what is left.
 - **It has staff.** Orcs potter about next to every open bag, reading the instructions and drinking tea. A crane does the heavy lifting, and Mount Doom has opinions.
-- **It keeps score.** Bricks per hour, time left, who built what, and awards nobody asked for, including Slowest Orc.
-- **Light the Eye.** Finish the last bag and see what happens.
+- **It keeps score.** Bricks per hour, time left and who built what.
+- **Light the Eye.** Finish the last bag and see what happens. On a screen with HDR, bring sunglasses.
 
 And [the plan](examples/barad-dur/Barad-dur-Construction-Plan.pdf), from a firm of builders with one very demanding client:
 
@@ -33,13 +33,31 @@ Got Minas Tirith? The Titanic? Get the code, open the folder in [Claude Code](ht
 
 > We want to build Minas Tirith. There are four of us, and my mum might help.
 
-It will ask who is building, whether anyone wants a smaller share, and for LEGO's free instructions. Then it works out which sections can be built side by side, shares out the bags and makes your plan and tracker. The steps it follows are in [the guide](.claude/skills/split-a-set/SKILL.md).
+It will ask who is building, whether anyone wants a smaller share, how fancy you want it, and for LEGO's free instructions. Then it works out which sections can be built side by side, shares out the bags and makes your plan and tracker. The steps it follows are in [the guide](.claude/skills/split-a-set/SKILL.md).
 
 You need Python 3 and nothing else. On a Mac it can also read the bag numbers straight out of LEGO's PDFs.
 
 ![The simple model of the same tower](docs/simple.jpg)
 
-**What to expect:** your set gets a simple model like this one, made from a few basic shapes. The detailed Barad-dûr at the top was modelled by hand, bag by bag, over a few days. You can ask for that too. Bring snacks.
+**What to expect:** your set gets a simple model like this one, made from a few basic shapes, on a plain white or black background. The detailed Barad-dûr at the top was modelled by hand, bag by bag, over a few days. You can ask for that too. Bring snacks.
+
+## Make it yours
+
+The AI will ask if you want to go further. Or just tell it. Copy any of these:
+
+> Put the Titanic on the ocean.
+
+> Make the background the Pelennor Fields and swap the orcs for Gondor soldiers.
+
+> Build a detailed model, bag by bag. I'll send photos as we go.
+
+> Give us a crane, and make the bags burst open in different ways.
+
+> Write us a finale where the beacons are lit.
+
+> It feels slow. Find out why and fix it.
+
+[The guide](.claude/skills/make-it-yours/SKILL.md) tells the AI where each of these lives in our example, how to change it, and to keep the whole thing fast.
 
 ## By hand, if you prefer
 

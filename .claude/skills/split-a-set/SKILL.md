@@ -17,6 +17,16 @@ Ask these together, in plain words, and skip any the person already answered:
 4. Anyone who may drop in and help? They get a few optional bags that never hold up the others.
 5. Does anyone want a particular section, or need to avoid fiddly bags?
 
+Then ask how special they want the tracker to be. Give the default with each one, so "just the normal one" is an easy answer:
+
+6. **The model.** A simple one made of a few shapes, ready today? Or a detailed one, built bag by bag from photos and the booklet, which takes days? Default: simple.
+7. **The background.** Plain white or black? Or a world to stand it in, such as fields for Minas Tirith or ocean for the Titanic? Default: plain. Never reuse Mordor for another set.
+8. **The extras.** Their own characters working beside each open bag? A crane that lifts the sections? Packets that tear, burn or melt open at random? A finale when the last bag is done? Default: none.
+
+Whatever they pick, make the simple tracker first and check it works. Then follow [make it yours](../make-it-yours/SKILL.md) for the rest, one thing at a time.
+
+**Keep it fast and responsive.** Say this to yourself before and after every change. Open the tracker, tick a bag, drag the model, and fix anything that stutters before you add anything else. The full checklist is in [make it yours](../make-it-yours/SKILL.md#keep-it-fast).
+
 ## 2. Get the facts
 
 You need the first page and piece count of every bag, and which bags make up each section. **Never guess them or fill them in from memory.** A wrong bag number ruins somebody's afternoon.
@@ -43,6 +53,7 @@ If everything is one long run, tell the person that a second builder will mostly
 {
  "set": {"name": "My Set", "number": "12345", "pieces": 1000},
  "company": "Brick & Daughters Ltd",
+ "background": "plain",
  "books": {"1": "https://link-to-legos-own-pdf"},
  "crew": [
   {"name": "Maya"},
@@ -64,6 +75,7 @@ If everything is one long run, tell the person that a second builder will mostly
 |---|---|
 | `pieces` | In `set`, the number on the box. In `bags`, the count for that bag |
 | `company` | The joke firm on the plan. Make one up that suits the set |
+| `background` | What stands behind the table: `plain`, `fields`, `ocean`, `mountains`, `space`, or any CSS background. Plain is white in light mode and black in dark mode |
 | `books` | Links for the QR codes. Use LEGO's own. Leave it out if you have none |
 | `share` | 1 is a full share. 0.5 is half as much as the others |
 | `helper` | How many optional bags to offer this person |
@@ -110,11 +122,11 @@ python3 party/build.py sets/my-set.json
 
 - Add up the bags. The total should be close to the number on the box, usually a little under because of spares.
 - Open three bags in the booklet, including one with a `before`, and make sure the pages match.
-- Open the tracker, tick every bag and look at the finished model. Then press Start again.
+- Open the tracker, tick every bag and look at the finished model. It should open at once and never stutter. Then press Start again.
 - Print `plan.html` from the browser at A4, with margins off and background graphics on. On a Mac you can also run `tools/html2pdf "$PWD/builds/my-set/plan.html" "$PWD/builds/my-set/plan.pdf"`.
 
 Tell the person who builds what, where the joins are, and anything you were not sure of.
 
 ## Going further
 
-`examples/barad-dur` is the deluxe version: the tower modelled by hand, bag by bag, with bags that tear open and a finale. It took days of back and forth with photos of the real thing. Only offer it once the simple one works, and be honest about how long it takes.
+`examples/barad-dur` is the deluxe version: the tower modelled by hand, bag by bag, with orcs, a crane, bags that burst open and a finale. It took days of back and forth with photos of the real thing. [Make it yours](../make-it-yours/SKILL.md) shows where each of those lives and how to change it for another set.

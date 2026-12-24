@@ -19,6 +19,7 @@ import qr        # noqa: E402
 import split     # noqa: E402
 
 e = html.escape
+SCENES = ('plain', 'fields', 'ocean', 'mountains', 'space')      # drawn in tracker.html
 FAN = 'Fan made. LEGO® is a trademark of the LEGO Group, which does not sponsor, authorise or endorse this plan.'
 
 
@@ -105,6 +106,10 @@ def tracker(j):
     data = {'name': j.s['set']['name'], 'slug': slug(j.s['set']['name']), 'crew': [c['name'] for c in j.s['crew']],
             'bags': {b: [v['book'], v['page'], v['pieces']] for b, v in j.bags.items()},
             'need': {b: sorted(n) for b, n in j.need.items()}, 'lanes': lanes, 'sections': j.s['model']['sections']}
+    scene = j.s.get('background', 'plain')
+    if re.fullmatch(r'\w+', scene) and scene not in SCENES:
+        sys.exit(f'No background called "{scene}". Use {", ".join(SCENES)}, or a CSS background of your own.')
+    data['background'] = scene
     page = open(os.path.join(HERE, 'tracker.html'), encoding='utf-8').read()
     page = page.replace('__TITLE__', e(data['name']) + ' build tracker')
     a, b = page.index('/*DATA*/'), page.index('/*END*/')
